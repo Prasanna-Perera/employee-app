@@ -14,3 +14,11 @@ aside h5 {
   letter-spacing: 0.4px;
 }
 
+.nav-pills .nav-link {
+  border-radius: 8px;
+  padding: 0.55rem 0.85rem;
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
