@@ -49,3 +49,8 @@ aside h5 {
   padding-bottom: 0.8rem;
   font-size: 0.92rem;
 }
+
+.table-hover tbody tr:hover {
+  background-color: #f8fafc;
+}
+
