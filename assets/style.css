@@ -10,3 +10,7 @@ aside {
   border-right: 1px solid rgba(255, 255, 255, 0.08);
 }
 
+aside h5 {
+  letter-spacing: 0.4px;
+}
+
