@@ -27,3 +27,9 @@ aside h5 {
   color: #ffffff !important;
 }
 
+/* Main Card & Table Styling */
+.card {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
