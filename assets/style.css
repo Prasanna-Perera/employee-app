@@ -60,3 +60,10 @@ aside h5 {
   font-size: 0.8rem;
   border-radius: 6px;
 }
+
+/* Mobile Responsive Adjustments */
+@media (max-width: 767.98px) {
+  aside {
+    min-height: auto !important;
+  }
+}
