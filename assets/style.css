@@ -4,3 +4,9 @@ body {
   color: #1e293b;
 }
 
+/* Sidebar Styling */
+aside {
+  background: linear-gradient(180deg, #111827 0%, #1f2937 100%) !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
