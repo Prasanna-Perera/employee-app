@@ -53,6 +53,36 @@
           </div>
         </div>
 
+        <!-- Departments Section -->
+        <div id="departmentsSection" class="d-none">
+          <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+              <span class="fw-semibold">Departments List</span>
+              <button class="btn btn-outline-secondary btn-sm" id="btnRefreshDepartments">Refresh</button>
+            </div>
+            <div class="card-body">
+              <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                  <thead class="table-light">
+                    <tr>
+                      <th>ID</th>
+                      <th>Department Name</th>
+                    </tr>
+                  </thead>
+                  <tbody id="departmentTableBody">
+                    <tr>
+                      <td colspan="2" class="text-center text-muted py-4">Loading departments...</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
  
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
