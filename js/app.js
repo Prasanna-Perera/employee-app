@@ -25,3 +25,9 @@ const DEFAULT_DESIGNATIONS_BY_DEPT = {
     { designationId: 302, designationName: "Financial Analyst" },
   ],
 };
+
+let employees = [];
+let departments = [];
+let designations = [];
+let employeeModalInstance = null;
+let currentView = "employees";
