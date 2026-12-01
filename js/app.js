@@ -78,3 +78,17 @@ function writeStorage(key, value) {
     console.warn("localStorage write failed:", err);
   }
 }
+
+function extractList(payload) {
+  if (Array.isArray(payload)) return payload;
+  if (payload && Array.isArray(payload.data)) return payload.data;
+  return [];
+}
+
+function extractItem(payload) {
+  if (!payload) return null;
+  if (payload.data && typeof payload.data === "object" && !Array.isArray(payload.data)) {
+    return payload.data;
+  }
+  return payload;
+}
