@@ -42,3 +42,10 @@ async function apiPut(endpoint, body) {
   });
   return handleResponse(response);
 }
+
+async function apiDelete(endpoint) {
+  const response = await fetch(`${API_BASE_URL}${endpoint}`, {
+    method: "DELETE",
+  });
+  return handleResponse(response);
+}
