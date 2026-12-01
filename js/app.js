@@ -407,3 +407,22 @@ async function handleFormSubmit(event) {
     showAlert("danger", `Save failed: ${err.message}`);
   }
 }
+
+async function deleteEmployee(id) {
+  if (!confirm("Are you sure you want to delete this employee?")) return;
+
+  try {
+    if (USE_LOCAL_STORAGE_FALLBACK) {
+      employees = employees.filter((item) => String(item.employeeId ?? item.id) !== String(id));
+      writeStorage(STORAGE_KEYS.employees, employees);
+      showAlert("success", "Employee deleted (removed from localStorage)!");
+    } else {
+      await apiDelete(`/DeleteEmployee?id=${encodeURIComponent(id)}`);
+      showAlert("success", "Employee deleted successfully!");
+    }
+    await loadEmployees();
+  } catch (err) {
+    showAlert("danger", `Delete failed: ${err.message}`);
+  }
+}
+
