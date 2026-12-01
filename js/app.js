@@ -176,3 +176,30 @@ async function loadDepartments() {
     console.warn("Departments load failed:", err.message);
   }
 }
+
+function renderDepartmentsTable() {
+  const tbody = document.getElementById("departmentTableBody");
+  if (!tbody) return;
+
+  if (!departments.length) {
+    tbody.innerHTML = `
+      <tr>
+        <td colspan="2" class="text-center text-muted py-4">No departments found.</td>
+      </tr>
+    `;
+    return;
+  }
+
+  tbody.innerHTML = departments
+    .map((d) => {
+      const id = d.departmentId ?? d.id ?? "-";
+      const name = d.departmentName ?? d.name ?? `Dept #${id}`;
+      return `
+        <tr>
+          <td>${escapeHtml(id)}</td>
+          <td class="fw-medium">${escapeHtml(name)}</td>
+        </tr>
+      `;
+    })
+    .join("");
+}
