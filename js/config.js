@@ -20,3 +20,8 @@ async function handleResponse(response) {
   return data;
 }
 
+async function apiGet(endpoint) {
+  const response = await fetch(`${API_BASE_URL}${endpoint}`);
+  return handleResponse(response);
+}
+
