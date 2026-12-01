@@ -1,4 +1,4 @@
-# 🧑‍💼 Employee Management App (`employee-app`)
+# 🧑‍💼 Employee Management App (`employee-app ++`)
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-2ea44f?style=for-the-badge&logo=github)](https://prasanna-perera.github.io/employee-app/)
 [![HTML5](https://img.shields.io/badge/HTML5-83.5%25-E34F26?style=for-the-badge&logo=html5&logoColor=white)](https://github.com/Prasanna-Perera/employee-app)
