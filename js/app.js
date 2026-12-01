@@ -116,3 +116,34 @@ async function initApp() {
   await loadDepartments();
   await loadEmployees();
 }
+
+function switchView(viewName) {
+  currentView = viewName;
+  const empSection = document.getElementById("employeesSection");
+  const deptSection = document.getElementById("departmentsSection");
+  const heading = document.querySelector("main h4");
+  const empLink = document.querySelector('a[href="#employees"]');
+  const deptLink = document.querySelector('a[href="#departments"]');
+
+  if (viewName === "departments") {
+    empSection?.classList.add("d-none");
+    deptSection?.classList.remove("d-none");
+    if (heading) heading.textContent = "Departments";
+
+    deptLink?.classList.add("active", "bg-primary");
+    deptLink?.classList.remove("text-white-50");
+    empLink?.classList.remove("active", "bg-primary");
+    empLink?.classList.add("text-white-50");
+
+    renderDepartmentsTable();
+  } else {
+    deptSection?.classList.add("d-none");
+    empSection?.classList.remove("d-none");
+    if (heading) heading.textContent = "Employee Records";
+
+    empLink?.classList.add("active", "bg-primary");
+    empLink?.classList.remove("text-white-50");
+    deptLink?.classList.remove("active", "bg-primary");
+    deptLink?.classList.add("text-white-50");
+  }
+}
