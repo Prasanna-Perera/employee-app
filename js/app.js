@@ -70,3 +70,11 @@ function readStorage(key, fallbackValue) {
     return fallbackValue;
   }
 }
+
+function writeStorage(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch (err) {
+    console.warn("localStorage write failed:", err);
+  }
+}
