@@ -273,3 +273,16 @@ async function loadEmployees() {
     `;
   }
 }
+
+function renderEmployeesTable() {
+  const tbody = document.getElementById("employeeTableBody");
+  if (!tbody) return;
+
+  if (!employees.length) {
+    tbody.innerHTML = `
+      <tr>
+        <td colspan="7" class="text-center text-muted py-4">No employee records found. Click "+ Add Employee" to add one.</td>
+      </tr>
+    `;
+    return;
+  }
