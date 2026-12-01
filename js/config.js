@@ -25,3 +25,11 @@ async function apiGet(endpoint) {
   return handleResponse(response);
 }
 
+async function apiPost(endpoint, body) {
+  const response = await fetch(`${API_BASE_URL}${endpoint}`, {
+    method: "POST",
+    headers: JSON_HEADERS,
+    body: JSON.stringify(body),
+  });
+  return handleResponse(response);
+}
