@@ -61,3 +61,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
   initApp();
 });
+
+function readStorage(key, fallbackValue) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallbackValue;
+  } catch {
+    return fallbackValue;
+  }
+}
