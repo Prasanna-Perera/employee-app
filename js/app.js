@@ -92,3 +92,14 @@ function extractItem(payload) {
   }
   return payload;
 }
+
+function showAlert(type, message) {
+  const alertBox = document.getElementById("alertBox");
+  if (!alertBox) return;
+  alertBox.innerHTML = `
+    <div class="alert alert-${type} alert-dismissible fade show" role="alert">
+      ${escapeHtml(message)}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  `;
+}
