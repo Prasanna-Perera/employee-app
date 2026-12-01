@@ -203,3 +203,34 @@ function renderDepartmentsTable() {
     })
     .join("");
 }
+
+async function loadDesignations(deptId, selectedDesignationId = "") {
+  const desigSelect = document.getElementById("designationId");
+  if (!desigSelect) return;
+
+  desigSelect.innerHTML = `<option value="">Select Designation</option>`;
+  designations = [];
+
+  if (!deptId) return;
+
+  try {
+    if (USE_LOCAL_STORAGE_FALLBACK) {
+      designations = DEFAULT_DESIGNATIONS_BY_DEPT[Number(deptId)] ?? [];
+    } else {
+      const res = await apiGet(`/GetDesignationsByDeptId?deptId=${encodeURIComponent(deptId)}`);
+      designations = extractList(res);
+    }
+
+    designations.forEach((item) => {
+      const id = item.designationId ?? item.id;
+      const name = item.designationName ?? item.name ?? `Designation #${id}`;
+      desigSelect.innerHTML += `<option value="${id}">${escapeHtml(name)}</option>`;
+    });
+
+    if (selectedDesignationId) {
+      desigSelect.value = String(selectedDesignationId);
+    }
+  } catch (err) {
+    console.warn("Designations load failed:", err.message);
+  }
+}
