@@ -353,3 +353,57 @@ async function openEditModal(id) {
     showAlert("danger", `Failed to load employee: ${err.message}`);
   }
 }
+
+async function handleFormSubmit(event) {
+  event.preventDefault();
+
+  const id = document.getElementById("employeeId").value.trim();
+  const dateVal = document.getElementById("dateOfJoining").value;
+  const deptVal = document.getElementById("departmentId").value;
+  const desigVal = document.getElementById("designationId").value;
+  const salaryVal = document.getElementById("salary").value;
+
+  const payload = {
+    fullName: document.getElementById("fullName").value.trim(),
+    email: document.getElementById("email").value.trim(),
+    phone: document.getElementById("phone").value.trim() || null,
+    gender: document.getElementById("gender").value || null,
+    dateOfJoining: dateVal ? new Date(dateVal).toISOString() : null,
+    departmentId: deptVal ? Number(deptVal) : null,
+    designationId: desigVal ? Number(desigVal) : null,
+    employeeType: document.getElementById("employeeType").value || null,
+    salary: salaryVal !== "" ? Number(salaryVal) : null,
+  };
+
+  try {
+    if (USE_LOCAL_STORAGE_FALLBACK) {
+      if (id) {
+        employees = employees.map((item) =>
+          String(item.employeeId ?? item.id) === String(id)
+            ? { ...item, ...payload, employeeId: Number(id) || id }
+            : item
+        );
+        writeStorage(STORAGE_KEYS.employees, employees);
+        showAlert("success", "Employee updated (saved in localStorage)!");
+      } else {
+        const nextId =
+          employees.reduce((max, item) => Math.max(max, Number(item.employeeId ?? item.id) || 0), 0) + 1;
+        const newEmp = { ...payload, employeeId: nextId };
+        employees.push(newEmp);
+        writeStorage(STORAGE_KEYS.employees, employees);
+        showAlert("success", "Employee created (saved in localStorage)!");
+      }
+    } else if (id) {
+      await apiPut(`/UpdateEmployee?id=${encodeURIComponent(id)}`, payload);
+      showAlert("success", "Employee updated successfully!");
+    } else {
+      await apiPost("/CreateEmployee", payload);
+      showAlert("success", "Employee created successfully!");
+    }
+
+    employeeModalInstance?.hide();
+    await loadEmployees();
+  } catch (err) {
+    showAlert("danger", `Save failed: ${err.message}`);
+  }
+}
