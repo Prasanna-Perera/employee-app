@@ -3,3 +3,20 @@ const API_BASE_URL = "https://your-api-domain.com/api/EmployeeApp";
 const JSON_HEADERS = {
   "Content-Type": "application/json",
 };
+
+async function handleResponse(response) {
+  const data = await response.json().catch(() => null);
+
+  if (!response.ok) {
+    const errorMsg =
+      data?.message || `Request failed with status ${response.status}`;
+    throw new Error(errorMsg);
+  }
+
+  if (data && typeof data === "object" && "result" in data && data.result === false) {
+    throw new Error(data.message || "Operation failed");
+  }
+
+  return data;
+}
+
