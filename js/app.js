@@ -234,3 +234,19 @@ async function loadDesignations(deptId, selectedDesignationId = "") {
     console.warn("Designations load failed:", err.message);
   }
 }
+
+function getDepartmentName(deptId) {
+  if (!deptId) return "-";
+  const found = departments.find((d) => String(d.departmentId ?? d.id) === String(deptId));
+  return found ? (found.departmentName ?? found.name ?? `#${deptId}`) : `#${deptId}`;
+}
+
+function getDesignationName(desigId) {
+  if (!desigId) return "-";
+  for (const list of Object.values(DEFAULT_DESIGNATIONS_BY_DEPT)) {
+    const found = list.find((d) => String(d.designationId ?? d.id) === String(desigId));
+    if (found) return found.designationName ?? found.name;
+  }
+  const activeFound = designations.find((d) => String(d.designationId ?? d.id) === String(desigId));
+  return activeFound ? (activeFound.designationName ?? activeFound.name) : `#${desigId}`;
+}
