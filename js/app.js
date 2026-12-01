@@ -250,3 +250,26 @@ function getDesignationName(desigId) {
   const activeFound = designations.find((d) => String(d.designationId ?? d.id) === String(desigId));
   return activeFound ? (activeFound.designationName ?? activeFound.name) : `#${desigId}`;
 }
+
+async function loadEmployees() {
+  const tbody = document.getElementById("employeeTableBody");
+  if (!tbody) return;
+
+  try {
+    if (USE_LOCAL_STORAGE_FALLBACK) {
+      employees = readStorage(STORAGE_KEYS.employees, []);
+    } else {
+      const res = await apiGet("/GetEmployees");
+      employees = extractList(res);
+    }
+    renderEmployeesTable();
+  } catch (err) {
+    tbody.innerHTML = `
+      <tr>
+        <td colspan="7" class="text-center text-danger py-4">
+          Could not load employees (${escapeHtml(err.message)}). Check API_BASE_URL in js/config.js.
+        </td>
+      </tr>
+    `;
+  }
+}
