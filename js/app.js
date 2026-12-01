@@ -311,3 +311,11 @@ function renderEmployeesTable() {
     })
     .join("");
 }
+
+function openAddModal() {
+  document.getElementById("employeeForm")?.reset();
+  document.getElementById("employeeId").value = "";
+  document.getElementById("designationId").innerHTML = `<option value="">Select Designation</option>`;
+  document.getElementById("employeeModalLabel").textContent = "Add Employee";
+  employeeModalInstance?.show();
+}
