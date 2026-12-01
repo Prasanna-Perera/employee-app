@@ -10,3 +10,18 @@ const DEFAULT_DEPARTMENTS = [
   { departmentId: 2, departmentName: "Human Resources" },
   { departmentId: 3, departmentName: "Finance" },
 ];
+
+const DEFAULT_DESIGNATIONS_BY_DEPT = {
+  1: [
+    { designationId: 101, designationName: "Software Engineer" },
+    { designationId: 102, designationName: "QA Engineer" },
+  ],
+  2: [
+    { designationId: 201, designationName: "HR Executive" },
+    { designationId: 202, designationName: "Talent Acquisition Specialist" },
+  ],
+  3: [
+    { designationId: 301, designationName: "Accountant" },
+    { designationId: 302, designationName: "Financial Analyst" },
+  ],
+};
