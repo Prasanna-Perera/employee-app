@@ -147,3 +147,32 @@ function switchView(viewName) {
     deptLink?.classList.add("text-white-50");
   }
 }
+
+async function loadDepartments() {
+  try {
+    if (USE_LOCAL_STORAGE_FALLBACK) {
+      const savedDepts = readStorage(STORAGE_KEYS.departments, null);
+      departments = savedDepts ?? DEFAULT_DEPARTMENTS;
+      if (!savedDepts) writeStorage(STORAGE_KEYS.departments, departments);
+    } else {
+      const res = await apiGet("/GetDepartments");
+      departments = extractList(res);
+    }
+
+    const deptSelect = document.getElementById("departmentId");
+    if (deptSelect) {
+      deptSelect.innerHTML = `<option value="">Select Department</option>`;
+      departments.forEach((d) => {
+        const id = d.departmentId ?? d.id;
+        const name = d.departmentName ?? d.name ?? `Dept #${id}`;
+        deptSelect.innerHTML += `<option value="${id}">${escapeHtml(name)}</option>`;
+      });
+    }
+
+    if (currentView === "departments") {
+      renderDepartmentsTable();
+    }
+  } catch (err) {
+    console.warn("Departments load failed:", err.message);
+  }
+}
