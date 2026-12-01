@@ -37,3 +37,27 @@ document.addEventListener("DOMContentLoaded", () => {
   if (modalEl && window.bootstrap) {
     employeeModalInstance = new bootstrap.Modal(modalEl);
   }
+
+  document.getElementById("btnOpenAdd")?.addEventListener("click", openAddModal);
+  document.getElementById("employeeForm")?.addEventListener("submit", handleFormSubmit);
+  document.getElementById("departmentId")?.addEventListener("change", (e) => {
+    loadDesignations(e.target.value);
+  });
+
+  document.querySelector('a[href="#employees"]')?.addEventListener("click", (e) => {
+    e.preventDefault();
+    switchView("employees");
+  });
+
+  document.querySelector('a[href="#departments"]')?.addEventListener("click", (e) => {
+    e.preventDefault();
+    switchView("departments");
+  });
+
+  document.getElementById("btnRefreshDepartments")?.addEventListener("click", async () => {
+    await loadDepartments();
+    renderDepartmentsTable();
+  });
+
+  initApp();
+});
