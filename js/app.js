@@ -319,3 +319,37 @@ function openAddModal() {
   document.getElementById("employeeModalLabel").textContent = "Add Employee";
   employeeModalInstance?.show();
 }
+
+async function openEditModal(id) {
+  try {
+    let emp = null;
+    if (USE_LOCAL_STORAGE_FALLBACK) {
+      emp = employees.find((item) => String(item.employeeId ?? item.id) === String(id)) ?? null;
+    } else {
+      const res = await apiGet(`/${encodeURIComponent(id)}`);
+      emp = extractItem(res);
+    }
+    if (!emp) throw new Error("Employee record not found");
+
+    document.getElementById("employeeId").value = emp.employeeId ?? emp.id ?? id;
+    document.getElementById("fullName").value = emp.fullName ?? "";
+    document.getElementById("email").value = emp.email ?? "";
+    document.getElementById("phone").value = emp.phone ?? "";
+    document.getElementById("gender").value = emp.gender ?? "";
+    document.getElementById("dateOfJoining").value = emp.dateOfJoining
+      ? String(emp.dateOfJoining).split("T")[0]
+      : "";
+    document.getElementById("employeeType").value = emp.employeeType ?? "";
+    document.getElementById("salary").value = emp.salary ?? "";
+
+    const deptId = emp.departmentId ?? "";
+    const desigId = emp.designationId ?? "";
+    document.getElementById("departmentId").value = deptId ? String(deptId) : "";
+    await loadDesignations(deptId, desigId);
+
+    document.getElementById("employeeModalLabel").textContent = "Edit Employee";
+    employeeModalInstance?.show();
+  } catch (err) {
+    showAlert("danger", `Failed to load employee: ${err.message}`);
+  }
+}
