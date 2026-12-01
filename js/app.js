@@ -31,3 +31,9 @@ let departments = [];
 let designations = [];
 let employeeModalInstance = null;
 let currentView = "employees";
+
+document.addEventListener("DOMContentLoaded", () => {
+  const modalEl = document.getElementById("employeeModal");
+  if (modalEl && window.bootstrap) {
+    employeeModalInstance = new bootstrap.Modal(modalEl);
+  }
