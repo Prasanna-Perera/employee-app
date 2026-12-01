@@ -286,3 +286,28 @@ function renderEmployeesTable() {
     `;
     return;
   }
+
+  tbody.innerHTML = employees
+    .map((emp) => {
+      const id = emp.employeeId ?? emp.id ?? "";
+      const salaryVal = emp.salary != null && emp.salary !== "" ? Number(emp.salary).toFixed(2) : "-";
+      const deptText = emp.departmentName ?? getDepartmentName(emp.departmentId);
+      const desigText = emp.designationName ?? getDesignationName(emp.designationId);
+
+      return `
+        <tr>
+          <td>${escapeHtml(id)}</td>
+          <td class="fw-medium">${escapeHtml(emp.fullName)}</td>
+          <td>${escapeHtml(emp.email)}</td>
+          <td>${escapeHtml(deptText)}</td>
+          <td>${escapeHtml(desigText)}</td>
+          <td>${escapeHtml(salaryVal)}</td>
+          <td class="text-end">
+            <button class="btn btn-outline-primary btn-action me-1" onclick="openEditModal(${id})">Edit</button>
+            <button class="btn btn-outline-danger btn-action" onclick="deleteEmployee(${id})">Delete</button>
+          </td>
+        </tr>
+      `;
+    })
+    .join("");
+}
