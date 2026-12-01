@@ -33,3 +33,12 @@ async function apiPost(endpoint, body) {
   });
   return handleResponse(response);
 }
+
+async function apiPut(endpoint, body) {
+  const response = await fetch(`${API_BASE_URL}${endpoint}`, {
+    method: "PUT",
+    headers: JSON_HEADERS,
+    body: JSON.stringify(body),
+  });
+  return handleResponse(response);
+}
